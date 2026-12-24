@@ -21,9 +21,9 @@ VARorder(bnd);
 adfTest(bnd, 3, "c");
 MtsTable j = coTest(bnd, 2, "none");
 double[][] beta = {{1}, {-0.886}};                // the relation Aaa - 0.886 Baa
-MtsModel m1 = ECMvar1(bnd, 3, beta);
+MtsModel m1 = ECMvar1(bnd, 3, beta, false);        // false: no constant
 MtsModel m2 = refECMvar1(m1, 1);
-MtsModel m3 = ECMvar(bnd, 3, beta);               // the relation is estimated too
+MtsModel m3 = ECMvar(bnd, 3, beta, false);         // the relation is estimated too
 MTSdiag(m3);
 
 // ===== Step 4: GNP, money and interest rates ========================================
@@ -33,6 +33,7 @@ MTSplot(y);
 VARorderI(y);
 coTest(y, 5, "none");
 MtsTable jc = coTest(y, 5, "const");
-MtsModel n1 = ECMvar(y, 6, relations(jc, 2));
-MTSdiag(n1);
-VARpred(n1, 8).plot();
+MtsModel n1 = ECMvar1(y, 6, relations(jc, 2));
+MtsModel n2 = refECMvar1(n1, 0.8);
+MTSdiag(n2);
+VARpred(n2, 8).plot();

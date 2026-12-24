@@ -67,6 +67,7 @@ DCC, copula, Cholesky and factor models agree with MTS to the printed digits, ex
 - **Differences from MTS on purpose:** the root mean squared error in `VARpred` (parameter uncertainty), `Corner` from the third
   row on (MTS leaves out a term of the determinant), the penalties of `VARXorder` at p = 0, the constant term of the likelihood in
   `VMAe`, and the forecasts of `sVARMApred`, where MTS has a wrong sign.
+- `ECMvar` counts the estimated cointegrating vector in AIC and BIC; the estimates are the same as in MTS.
 - `urppTest` reports Z-alpha and Z-tau of Phillips and Perron. It does not report the test statistic of the intercept.
 - `MBcluster` draws random numbers, so its results change with the seed, as they do in R.
 
