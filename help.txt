@@ -1,0 +1,12 @@
+    (multivariate time series: package njava.njts, names as in the R package MTS. NJTS.guide() lists the functions)
+    MtsData z = MtsData.read("gdp_per_person_africa.csv").cols("zambia southafrica botswana").log().diff().times(100)      your own file: full path
+    MtsData z = MtsData.of(table, "gdp", "cpi")          from a table          MtsData.of("a b", x1, x2)          from arrays
+    MTSplot(z);   ccm(z);   VARorder(z, 5);   Eccm(z)          look at the data, choose the order
+    MtsModel m = VAR(z, 1);   m = refVAR(m, 1.96);   MTSdiag(m);   VARpred(m, 8).plot();   VARirf(m, 12);   FEVdec(m, 12)
+    MtsModel m = VARMA(z, 1, 1);   VMA(z, 1);   VMAe(z, 1);   sVARMA(z, new int[]{0,1,1}, new int[]{0,1,1}, 12);   refVARMA(m, 1)
+    Kronid(z);   Kronfit(z, 1, 1, 0);   SCMid(z);   SCMid2(z, 2, 1);   SCMfit(z, orders, Tdx)          structure
+    adfTest(y, 3, "c");   MtsTable j = coTest(y, 2, "none");   ECMvar1(y, 2, relations(j, 1));   ECMvar(y, 2, relations(j, 1))
+    VARXorder(z, x, 4, 2);   VARX(z, 2, x, 1);   REGts(z, 2, x);   tfm1(y1, x1, new int[]{1,0,0}, new int[]{1,1,0})
+    MarchTest(r);   EWMAvol(r, -1);   BEKK11(r);   MtsVol p = dccPre(r);   dccFit(p);   mtCopula(sresi(p), .8, .04);   MCholV(r);   gogarch(r)
+    princomp(z);   factanal(z, 2, "varimax");   apca(z, 3);   hfactor(z, H, 3);   SWfore(y, x, 350, 10);   MBcluster(z, 2, 3, 1000, 1000)
+    Matrices are typed by rows: new double[][]{{.2, .3}, {-.6, 1.1}}.   quiet(true) switches the reports off.

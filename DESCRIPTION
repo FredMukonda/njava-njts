@@ -1,0 +1,9 @@
+Package: njts
+Version: 1.0.0
+Title: Multivariate time series analysis: VAR, VARMA, cointegration, volatility and factor models
+Description: Multivariate time series in pure Java, with the functions and the names of the R package MTS of Ruey S. Tsay and the methods of his book Multivariate Time Series Analysis (Wiley, 2014). Vector autoregressions, moving averages and VARMA models by conditional and exact likelihood, seasonal VARMA, order selection, Kronecker indices and scalar component models, impulse responses, variance decompositions and forecasts, unit roots, Johansen tests and error correction models, models with explanatory variables, transfer functions, missing values, factor models, diffusion index forecasts, clustering of many series, and multivariate volatility: EWMA, BEKK, DCC, t copula, Cholesky, GO-GARCH and principal volatility components. Every report comes with a reading in plain words.
+Author: NJava project
+NJava: >= 2.0.0
+Depends: 
+Main: njava.njts.NJTS
+URL: https://github.com/FredMukonda/njava-njts
